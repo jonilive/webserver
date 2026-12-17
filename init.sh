@@ -1,4 +1,11 @@
 #!/bin/sh
+echo "Updating Alpine packages..."
+apk update && apk upgrade || {
+    status=$?
+    echo "Alpine package update or upgrade failed; refusing to start the webserver." >&2
+    exit "$status"
+}
+
 umask 002
 # Create httpd.conf if it doesn't exist, so user can edit it later
 if [ ! -f "/var/config/httpd.conf" ]; then

@@ -44,6 +44,8 @@ Protocols h2 http/1.1
 
 The container is designed to be highly configurable through mounted volumes. All configuration files are created automatically on first run with sensible defaults.
 
+On every container start, Alpine package indexes are updated and installed packages are upgraded before the web server starts. The container therefore needs network access to Alpine package repositories; startup stops if either package command fails.
+
 ### Web Server Configuration
 
 Edit `appdata/config/httpd.conf` to customize Apache settings. The file is copied to `/etc/apache2/httpd.conf` on container startup.
